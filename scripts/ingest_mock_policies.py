@@ -8,7 +8,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from langchain_core.documents import Document
 from src.rag.index_manager import ensure_index_exists
 
-# Mock Regulatory Policies
+# Mock policies for testing the vector DB
 MOCK_POLICIES = [
     {
         "id": "pol_001",
@@ -33,12 +33,12 @@ MOCK_POLICIES = [
 ]
 
 def main():
-    print("Starting Policy Ingestion Script...")
+    print("Spinning up policy ingestion...")
     
-    # 1. Initialize Vector Store (Creates index in Azure AI Search)
+    # 1. Initialize Vector Store (this creates the index in AI Search if it's missing)
     vector_store = ensure_index_exists()
     
-    # 2. Format policies as LangChain Documents
+    # 2. Format policies as LangChain standard Documents
     documents = []
     for policy in MOCK_POLICIES:
         doc = Document(
@@ -47,11 +47,11 @@ def main():
         )
         documents.append(doc)
     
-    # 3. Add to Azure AI Search
-    print(f"Uploading {len(documents)} policies to Azure AI Search...")
+    # 3. Push to Azure
+    print(f"Uploading {len(documents)} policies to AI Search...")
     vector_store.add_documents(documents=documents)
     
-    print("Ingestion complete. Policies are embedded and indexed.")
+    print("Done. Policies embedded and indexed.")
 
 if __name__ == "__main__":
     main()

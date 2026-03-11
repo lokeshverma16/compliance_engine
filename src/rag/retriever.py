@@ -2,22 +2,14 @@ from src.rag.index_manager import get_vector_store
 
 def retrieve_policies(query: str, k: int = 3) -> str:
     """
-    Retrieves the top `k` relevant policies from Azure AI Search
-    based on the input query context.
-    
-    Args:
-        query (str): The search phrase combining transcript/OCR data.
-        k (int): The number of relevant documents to return.
-        
-    Returns:
-        str: A concatenated string of the retrieved policy texts.
+    Grabs the top `k` relevant policies from Azure AI Search based on the transcript/OCR.
     """
     try:
         vector_store = get_vector_store()
         # Perform similarity search
         docs = vector_store.similarity_search(query, k=k)
         
-        # We concatenate the page context so it can be fed into the LLM prompt later
+        # Concat the page content so the LLM can parse it in the prompt
         if not docs:
             return "No specific regulatory policies found matching the context."
             
@@ -25,6 +17,6 @@ def retrieve_policies(query: str, k: int = 3) -> str:
         return policies_text
         
     except Exception as e:
-        print(f"Error retrieving policies: {e}")
-        # In a real system, you might want to fail explicitly or return a default fallback
+        print(f"Search failed: {e}")
+        # In prod, we'd probably fail harder here or use a strict fallback
         return f"Error connecting to Vector Store: {str(e)}"

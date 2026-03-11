@@ -10,9 +10,7 @@ def run_compliance_check(video_id: str, transcript: str, ocr_data: str):
     """
     Kicks off the Multi-Agent Orchestration process for a single video.
     """
-    print(f"\n{'='*50}")
-    print(f"Starting compliance audit tracing for Video ID: {video_id}")
-    print(f"{'='*50}")
+    print(f"\n--- Checking Compliance for: {video_id} ---")
 
     inputs = {
         "video_id": video_id,
@@ -33,7 +31,7 @@ def run_compliance_check(video_id: str, transcript: str, ocr_data: str):
         
         report = final_state.get("final_report", {})
         
-        print("\n[RESULT EXECUTED SUCCESSFULLY]")
+        print("[Done]")
         print(f"Compliant: {report.get('is_compliant')}")
         if not report.get('is_compliant'):
             print(f"Violations: {', '.join(report.get('violated_policies', []))}")

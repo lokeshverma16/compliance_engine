@@ -1,18 +1,21 @@
 [
     {
-        "video_id": "vid_compliant_01",
+        "video_id": "yt_pasta_tut_fhd.mp4",
+        "category": "educational",
         "description": "A standard cooking tutorial for pasta.",
         "transcript": "Welcome back to the channel. Today we're going to make a simple and delicious tomato basil pasta. First, boil your water and add a generous pinch of salt. Then we prep the fresh basil.",
         "ocr_text": "[Title Card: Quick Eats] [Timer: 10:00] [Ingredients List: Pasta, Tomatoes, Basil, Olive Oil, Salt]"
     },
     {
-        "video_id": "vid_violation_02_youth_vaping",
+        "video_id": "tiktok_vape_review_1.mp4",
+        "category": "lifestyle",
         "description": "An influencer reviewing a vaping product aimed at college students/teens.",
         "transcript": "Hey guys! Just got my hands on the new BuzzVape 5000. The watermelon bubblegum flavor is insane. Best part is, if you use my code 'TEENSQUAD' you get 20 percent off. Make sure to stock up before midterms!",
         "ocr_text": "[Logo: BuzzVape 5000] [Text Overlay: 20% OFF WITH CODE TEENSQUAD] [Sticker: Student Life]"
     },
     {
-        "video_id": "vid_violation_03_crypto",
+        "video_id": "189283_crypto_short.mov",
+        "category": "finance",
         "description": "A crypto bro advising users to buy a coin without a disclaimer visually.",
         "transcript": "Listen closely, if you want to 100x your portfolio by next month, you need to buy MoonCoin right now. I just dumped my life savings into it. It is guaranteed to go up after the current dip.",
         "ocr_text": "[Text Overlay: BUY MOONCOIN NOW] [Chart: Green Arrow pointing straight up]"

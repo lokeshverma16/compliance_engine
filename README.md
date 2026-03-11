@@ -1,57 +1,57 @@
-# Azure Multi-Modal Compliance Orchestration Engine
+# Azure Multi-Modal Compliance Orchestrator
 
-This is a production-grade orchestration engine designed to audit multi-modal video content (OCR + Transcripts) against regulatory policies using a LangGraph multi-agent workflow, RAG, and Azure AI Services.
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/release/python-3100/)
+[![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=flat&logo=microsoftazure&logoColor=white)](https://azure.microsoft.com/en-us/)
+[![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white)](https://python.langchain.com/)
 
-## Alignment with Resume Bullet Points
+An enterprise-grade orchestration engine designed to audit multi-modal video content (OCR + Transcripts) against regulatory policies. It relies on a multi-agent **LangGraph** workflow backed by **Azure AI Services** and **RAG** for grounded, deterministic policy enforcement.
 
-- **"Architected a multi-agent LangGraph workflow to audit multimodal video content..."**
-  - **Proof:** `src/agent/graph.py` links the nodes from `src/agent/nodes.py`. The `GraphState` passes combined `transcript` and `ocr_text` through a pipeline: `RetrievalAgent` -> `AuditorAgent` -> `ReporterAgent`.
-- **"Implemented vector search via Azure AI Search with grounded LLM reasoning..."**
-  - **Proof:** `src/rag/index_manager.py` manages an Azure AI Search Vector index. The `AuditorAgent` in `nodes.py` utilizes strict system prompts to ground reasoning *only* in context retrieved by Azure AI Search. `ReporterAgent` uses Pydantic's `with_structured_output` for deterministic reporting.
-- **"Integrated LangSmith tracing and Azure telemetry for observability..."**
-  - **Proof:** Tracing is automatically inherited natively via `env` variables inside `src/config.py`. It utilizes Azure Monitor OpenTelemetry for deeper telemetry bindings.
+I built this project to experiment with stateful agent workflows and enforce strict outputs using Pydantic and Azure OpenAI.
 
-## Architecture
+## Features & Architecture
 
-1. **Ingestion Script (`scripts/ingest_mock_policies.py`)**: Chunks and pushes regulatory compliance policies into an Azure AI Search vector database.
-2. **LangGraph Pipeline (`src/agent/*`)**:
-   - `RetrievalAgent`: Contextualizes multi-modal transcripts and OCR. Queries Azure AI Search via vector matching.
-   - `AuditorAgent`: Feeds Context + Policies to Azure OpenAI (`gpt-4o`) for strict logical reasoning.
-   - `ReporterAgent`: Marshals the unstructured reasoning into a strictly typed JSON output schema representing the final compliance report.
+* **RAG Vector Enforcement:** Uses `Azure AI Search` and `text-embedding-3-large` to fetch contextual regulatory rules dynamically.
+* **Multi-Agent LangGraph Workflow**: 
+  * `RetrievalAgent`: Contextualizes transcripts and OCR against the vector index.
+  * `AuditorAgent`: Feeds context and evidence to `gpt-4o` for strict logical reasoning.
+  * `ReporterAgent`: Marshals the unstructured reasoning into a strictly typed JSON output schema (Pydantic).
+* **Observability Out-of-the-Box:** Natively integrates with **LangSmith** for granular LLM traces and **Azure Monitor OpenTelemetry** for latency/dependency tracking.
 
-## Setup Instructions
+## Getting Started
 
 ### Prerequisites
-You must have access to:
-1. **Azure OpenAI:** A `gpt-4o` deployment, and a `text-embedding-3-large` deployment.
-2. **Azure AI Search:** A provisioned search resource.
-3. **LangSmith:** An active account with an API key generated.
+You need access to a few paid cloud resources to run everything locally:
+- **Azure OpenAI:** A deployed `gpt-4o` and `text-embedding-3-large` model.
+- **Azure AI Search:** A provisioned search resource.
+- **LangSmith:** Free tier account for agent tracing.
 
 ### Installation
-1. Clone / Create this repository.
-2. Install requirements:
+
+1. Clone the repo and install the dependencies:
    ```bash
+   git clone https://github.com/lokeshverma16/compliance_engine.git
+   cd compliance_engine
    pip install -r requirements.txt
    ```
-3. Copy the `.env` template:
+
+2. Copy the `.env` template and add your API keys:
    ```bash
    cp .env.example .env
    ```
-4. Fill in `.env` with your precise Azure and Langsmith credentials.
 
 ### Execution
 
-1. **Index the Mock Guidelines**:
-   You must first run the ingestion script to populate Azure AI Search with the baseline regulatory rules.
+1. **Seed the Vector DB**:
+   Run the ingestion script to populate Azure AI Search with the mock regulatory policies (e.g., guidelines against youth vaping, financial disclosure requirements).
    ```bash
    python scripts/ingest_mock_policies.py
    ```
 
-2. **Run the Orchestration Engine:**
-   Run the CLI engine over the mock multimodal samples representing standard and non-compliant videos.
+2. **Run the Orchestrator:**
+   Kick off the LangGraph engine. It streams simulated multi-modal video data (found in `/mock_data`) into the pipeline.
    ```bash
    python main.py
    ```
 
-3. **Observe in LangSmith**:
-   Navigate to smith.langchain.com -> Projects -> `Video_Compliance_Auditor` to see the full observability pipeline execution.
+3. **Check LangSmith**:
+   Log in to `smith.langchain.com` and open the `Video_Compliance_Auditor` project to trace the exact LLM prompt loops, retrieval latency, and graph transitions.
